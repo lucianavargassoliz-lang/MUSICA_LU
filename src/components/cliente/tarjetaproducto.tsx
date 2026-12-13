@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Producto } from "@/data/productos";
 import { formatearPrecio } from "@/lib/formato";
 import { useCarrito } from "./carrito";
+import ImagenProducto from "./ImagenProducto";
 
 // Solo suena un instrumento a la vez
 let sonandoAhora: HTMLAudioElement | null = null;
@@ -63,8 +64,7 @@ export default function TarjetaProducto({ producto }: { producto: Producto }) {
   return (
     <article className="producto">
       <div className="producto-imagen">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={producto.imagen} alt={producto.nombre} />
+        <ImagenProducto src={producto.imagen} alt={producto.nombre} />
       </div>
 
       <h3>{producto.nombre}</h3>
@@ -77,6 +77,7 @@ export default function TarjetaProducto({ producto }: { producto: Producto }) {
         ))}
       </ul>
 
+      {producto.audio && (
       <div className="producto-audio">
         <audio
           ref={audioRef}
@@ -98,7 +99,7 @@ export default function TarjetaProducto({ producto }: { producto: Producto }) {
                 : `Escuchar el sonido de ${producto.nombre}`
             }
           >
-            {reproduciendo ? "❚❚" : "▶"}
+            {reproduciendo ? "" : "▶"}
           </button>
           <MiniOnda sonando={reproduciendo} />
         </div>
@@ -110,6 +111,7 @@ export default function TarjetaProducto({ producto }: { producto: Producto }) {
               : "Escuchar su sonido"}
         </span>
       </div>
+      )}
 
       <button
         type="button"
@@ -117,7 +119,7 @@ export default function TarjetaProducto({ producto }: { producto: Producto }) {
         onClick={alAgregar}
         aria-live="polite"
       >
-        {agregado ? "Agregado ✓" : "Agregar al carrito"}
+        {agregado ? "Agregado" : "Agregar al carrito"}
       </button>
     </article>
   );

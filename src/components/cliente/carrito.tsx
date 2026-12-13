@@ -17,35 +17,56 @@ export type ItemCarrito = {
   cantidad: number;
 };
 
+export type Pedido = {
+  id: string;
+  fecha: string; // ISO
+  cliente: string;
+  items: ItemCarrito[];
+  subtotal?: number;
+  descuento?: number; 
+  total: number;
+  estado: "Comprado";
+};
+
 type ContextoCarrito = {
   items: ItemCarrito[];
   cantidadTotal: number;
   total: number;
+  pedidos: Pedido[];
+  ultimoPedido: Pedido | null;
   abierto: boolean;
   abrir: () => void;
   cerrar: () => void;
-  agregar: (p: Producto) => void;
+  agregar: (p: Pick<Producto, "id" | "nombre" | "precio" | "imagen">) => void;
   cambiarCantidad: (id: string, delta: number) => void;
   quitar: (id: string) => void;
   vaciar: () => void;
+  comprar: (cliente: string, descuento?: number) => Pedido | null;
+  eliminarPedido: (id: string) => void;
+  vaciarPedidos: () => void;
 };
-
 const Contexto = createContext<ContextoCarrito | null>(null);
 const CLAVE = "carrito";
+const CLAVE_PEDIDOS = "pedidos";
 const MAX_POR_PRODUCTO = 99;
 
 export function CarritoProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<ItemCarrito[]>([]);
+  const [pedidos, setPedidos] = useState<Pedido[]>([]);
+  const [ultimoPedido, setUltimoPedido] = useState<Pedido | null>(null);
   const [listo, setListo] = useState(false);
   const [abierto, setAbierto] = useState(false);
-
-  // Cargar el carrito guardado
   useEffect(() => {
     try {
       const guardado = localStorage.getItem(CLAVE);
       if (guardado) {
         const datos = JSON.parse(guardado);
         if (Array.isArray(datos)) setItems(datos);
+      }
+      const guardados = localStorage.getItem(CLAVE_PEDIDOS);
+      if (guardados) {
+        const datos = JSON.parse(guardados);
+        if (Array.isArray(datos)) setPedidos(datos);
       }
     } catch {}
     setListo(true);
@@ -56,13 +77,17 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
     if (!listo) return;
     try {
       localStorage.setItem(CLAVE, JSON.stringify(items));
+      localStorage.setItem(CLAVE_PEDIDOS, JSON.stringify(pedidos));
     } catch {}
-  }, [items, listo]);
+  }, [items, pedidos, listo]);
 
   const abrir = useCallback(() => setAbierto(true), []);
-  const cerrar = useCallback(() => setAbierto(false), []);
+  const cerrar = useCallback(() => {
+    setAbierto(false);
+    setUltimoPedido(null);
+  }, []);
 
-  const agregar = (p: Producto) =>
+  const agregar = (p: Pick<Producto, "id" | "nombre" | "precio" | "imagen">) =>
     setItems((prev) => {
       const existe = prev.find((i) => i.id === p.id);
       if (existe) {
@@ -97,12 +122,42 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
   const cantidadTotal = items.reduce((s, i) => s + i.cantidad, 0);
   const total = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
 
+  // Finalizar la compra: guarda el pedido y vacía el carrito
+  const comprar = (cliente: string, descuento = 0): Pedido | null => {
+    if (items.length === 0) return null;
+    const ultimo = pedidos.reduce(
+      (max, p) => Math.max(max, parseInt(p.id.slice(2), 10) || 0),
+      1000
+    );
+    const nuevo: Pedido = {
+      id: `P-${ultimo + 1}`,
+      fecha: new Date().toISOString(),
+      cliente,
+      items,
+      subtotal: total,
+      descuento,
+      total: Math.round(total * (1 - descuento / 100)),
+      estado: "Comprado",
+    };
+    setPedidos([nuevo, ...pedidos]);
+    setItems([]);
+    setUltimoPedido(nuevo);
+    return nuevo;
+  };
+
+  const eliminarPedido = (id: string) =>
+    setPedidos((prev) => prev.filter((p) => p.id !== id));
+
+  const vaciarPedidos = () => setPedidos([]);
+
   return (
     <Contexto.Provider
       value={{
         items,
         cantidadTotal,
         total,
+        pedidos,
+        ultimoPedido,
         abierto,
         abrir,
         cerrar,
@@ -110,6 +165,9 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
         cambiarCantidad,
         quitar,
         vaciar,
+        comprar,
+        eliminarPedido,
+        vaciarPedidos,
       }}
     >
       {children}

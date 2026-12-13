@@ -1,7 +1,7 @@
 export default function CancionesPage() {
   return (
     <div>
-      <h1>Canciones</h1>
+      <h1>CANCIONES</h1>
     </div>
   );
 }

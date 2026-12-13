@@ -1,14 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ENLACES } from "./enlaces";
 import SelectorTema from "./selectortema";
+import { BotonMusica, EcualizadorMusica } from "./MusicaFondo";
 
 export default function MenuDesplegable() {
   const [abierto, setAbierto] = useState(true);
   const ruta = usePathname();
+  const lista = useRef<HTMLUListElement>(null);
+
+  // En celular el menú es una tira horizontal: muestra el botón de la página actual
+  useEffect(() => {
+    const ul = lista.current;
+    const activo = ul?.querySelector<HTMLElement>("[aria-current=\"page\"]");
+    if (!ul || !activo || ul.scrollWidth <= ul.clientWidth) return;
+    ul.scrollTo({
+      left: activo.offsetLeft - (ul.clientWidth - activo.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [ruta]);
 
   return (
     <aside className="menu" data-abierto={abierto} aria-label="Menú lateral">
@@ -23,7 +36,7 @@ export default function MenuDesplegable() {
         <span aria-hidden="true">{abierto ? "‹" : "›"}</span>
       </button>
 
-      <ul id="menu-lista" className="menu-lista">
+      <ul id="menu-lista" className="menu-lista" ref={lista}>
         {ENLACES.map((e) => (
           <li key={e.href}>
             <Link
@@ -37,16 +50,10 @@ export default function MenuDesplegable() {
       </ul>
 
       <div className="menu-pie">
-        <div className="ecualizador" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-          <i />
-        </div>
+        <EcualizadorMusica />
+        <BotonMusica />
         <div className="menu-pie-fila">
-          <span>Ambient Live</span>
+          <span>ES HORA DE CREAR</span>
           <SelectorTema />
         </div>
       </div>

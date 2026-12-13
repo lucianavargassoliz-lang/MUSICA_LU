@@ -3,15 +3,21 @@ import Catalogo from "@/components/cliente/catalogo";
 
 export const metadata: Metadata = { title: "Catálogo | MELODÍA" };
 
-export default function CatalogoPage() {
+type Props = { searchParams: Promise<{ q?: string | string[] }> };
+
+export default async function CatalogoPage({ searchParams }: Props) {
+  const { q } = await searchParams;
+  const busqueda = (Array.isArray(q) ? q[0] : q)?.trim() ?? "";
+
   return (
     <>
       <h1 className="titulo-pagina">Catálogo</h1>
       <p className="subtitulo-pagina">
-        Escucha cada instrumento, mira sus características y agrégalo a tu
-        carrito.
+        ESCUCHA CADA INSTRUMENTO, MIRA SUS CARACTERÍSTICAS Y AGRÉGALO A TU
+        CARRITO LA MUSICA EMPIEZA AQUI
       </p>
-      <Catalogo />
+      {/* key: al cambiar la búsqueda, el filtro de categoría vuelve a "Todos" */}
+      <Catalogo key={busqueda} busqueda={busqueda} />
     </>
   );
 }

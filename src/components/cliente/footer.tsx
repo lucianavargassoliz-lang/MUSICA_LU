@@ -8,7 +8,7 @@ export default function Footer() {
         <p className="logo">{NOMBRE_MARCA}</p>
         <p>
           Tu estudio musical digital, tienda y lab todo-en-uno. Instrumentos,
-          canciones y las historias detrás de cada una.
+          canciones y las historias detrás de cada una mostrandote lo bonito que es alegrar la vida con un poquito de sonido.
         </p>
       </div>
 

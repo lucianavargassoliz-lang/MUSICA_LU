@@ -1,4 +1,4 @@
-export type Categoria = "Cuerdas" | "Teclados" | "Viento" | "Percusión";
+export type Categoria = "Cuerdas" | "Teclados" | "Viento" | "Percusión" | "Equipamiento";
 
 export type Producto = {
   id: string;
@@ -6,12 +6,26 @@ export type Producto = {
   categoria: Categoria;
   precio: number; // en bolivianos
   imagen: string; // en public/img
-  audio: string; // en public/audio
+  audio?: string; // en public/audio (el equipamiento no tiene sonido)
   descripcion: string;
   caracteristicas: string[];
 };
 
-export const CATEGORIAS: Categoria[] = ["Cuerdas", "Teclados", "Viento", "Percusión"];
+export const CATEGORIAS: Categoria[] = ["Cuerdas", "Teclados", "Viento", "Percusión", "Equipamiento"];
+
+// Productos que salen en "Ofertas del día" del Inicio (en este orden)
+export const OFERTAS_IDS = [
+  "kz-edx-pro-black",
+  "kz-edx-pro-cristal",
+  "kz-edx-pro-cyan",
+  "kz-zsn-pro",
+  "kz-combo-edx-estuche",
+  "kz-estuche-rigido",
+  "kz-estuche-ovalado",
+  "kz-cable-repuesto",
+  "kz-almohadillas",
+  "adaptador-6-3",
+];
 
 // Datos de ejemplo: cámbialos por los tuyos.
 export const PRODUCTOS: Producto[] = [
@@ -20,7 +34,7 @@ export const PRODUCTOS: Producto[] = [
     nombre: "Guitarra Eléctrica",
     categoria: "Cuerdas",
     precio: 1800,
-    imagen: "/img/guitarra-electrica.png",
+    imagen: "/img/gui.png",
     audio: "/audio/guitarra-electrica.mp3",
     descripcion: "Sonido brillante y con mordiente, para rock y blues.",
     caracteristicas: ["6 cuerdas, cuerpo tipo Stratocaster", "3 pastillas single coil", "Mástil de arce"],
@@ -30,8 +44,8 @@ export const PRODUCTOS: Producto[] = [
     nombre: "Charango Artesanal",
     categoria: "Cuerdas",
     precio: 950,
-    imagen: "/img/charango.png",
-    audio: "/audio/charango.mp3",
+    imagen: "/img/chara.png",
+    audio: "/audio/chara.mp3",
     descripcion: "El sonido agudo y alegre de los Andes.",
     caracteristicas: ["10 cuerdas en 5 órdenes", "Caja de madera tallada a mano", "Afinación andina tradicional"],
   },
@@ -40,7 +54,7 @@ export const PRODUCTOS: Producto[] = [
     nombre: "Sintetizador Analógico",
     categoria: "Teclados",
     precio: 2500,
-    imagen: "/img/sintetizador.png",
+    imagen: "/img/piano.png.jpg",
     audio: "/audio/sintetizador.mp3",
     descripcion: "Graves profundos y texturas para crear tus propios sonidos.",
     caracteristicas: ["Osciladores analógicos", "Teclado de 37 teclas", "Salida MIDI y de audio"],
@@ -50,7 +64,7 @@ export const PRODUCTOS: Producto[] = [
     nombre: "Piano Digital 88",
     categoria: "Teclados",
     precio: 4200,
-    imagen: "/img/piano-digital.png",
+    imagen: "/img/piano88.png",
     audio: "/audio/piano-digital.mp3",
     descripcion: "Tacto de piano real para estudiar y tocar en casa.",
     caracteristicas: ["88 teclas con peso", "Pedal de sustain incluido", "Salida USB y auriculares"],
@@ -60,7 +74,7 @@ export const PRODUCTOS: Producto[] = [
     nombre: "Zampoña Sikus",
     categoria: "Viento",
     precio: 320,
-    imagen: "/img/zampona.png",
+    imagen: "/img/zampoñasiku.png",
     audio: "/audio/zampona.mp3",
     descripcion: "Un soplo suave y aireado, típico de la música andina.",
     caracteristicas: ["Doble hilera de tubos", "Caña seleccionada", "Afinación en sol"],
@@ -74,5 +88,278 @@ export const PRODUCTOS: Producto[] = [
     audio: "/audio/cajon.mp3",
     descripcion: "Graves profundos y chasquidos secos para acompañar.",
     caracteristicas: ["Caja de madera", "Tapa frontal delgada", "Sonido de bajo y de chasquido"],
+  },
+
+  // ----- Más guitarras y cuerdas -----
+  {
+    id: "guitarra-acustica",
+    nombre: "Guitarra Acústica",
+    categoria: "Cuerdas",
+    precio: 1200,
+    imagen: "/img/guitarra.png",
+    audio: "/audio/guitarra-acustica.mp3",
+    descripcion: "Sonido cálido y brillante, ideal para acompañar canciones.",
+    caracteristicas: ["Cuerdas de acero", "Tapa de abeto", "Cuerpo tipo dreadnought"],
+  },
+  {
+    id: "guitarra-clasica",
+    nombre: "Guitarra Clásica",
+    categoria: "Cuerdas",
+    precio: 850,
+    imagen: "/img/guitarraclasica.png",
+    audio: "/audio/guitarra-clasica.mp3",
+    descripcion: "Suave y redonda, perfecta para empezar a aprender.",
+    caracteristicas: ["Cuerdas de nailon", "Mástil ancho", "Ideal para principiantes"],
+  },
+  {
+    id: "bajo-electrico",
+    nombre: "Bajo Eléctrico",
+    categoria: "Cuerdas",
+    precio: 2100,
+    imagen: "/img/bajo.png",
+    audio: "/audio/bajo-electrico.mp3",
+    descripcion: "Graves firmes que sostienen el ritmo de la banda.",
+    caracteristicas: ["4 cuerdas", "Pastillas activas", "Mástil de arce"],
+  },
+  {
+    id: "ukelele",
+    nombre: "Ukelele Soprano",
+    categoria: "Cuerdas",
+    precio: 380,
+    imagen: "/img/ukelele.png",
+    audio: "/audio/ukelele.mp3",
+    descripcion: "Pequeño, alegre y fácil de llevar a todas partes.",
+    caracteristicas: ["4 cuerdas de nailon", "Tamaño soprano", "Funda incluida"],
+  },
+
+  // ----- Más zampoñas y viento -----
+  {
+    id: "zampona-toyo",
+    nombre: "Zampoña Toyo",
+    categoria: "Viento",
+    precio: 450,
+    imagen: "/img/zampona.png",
+    audio: "/audio/zampona-toyo.mp3",
+    descripcion: "La zampoña más grande: un sonido grave y profundo.",
+    caracteristicas: ["Tubos largos de caña", "Registro grave", "Doble hilera"],
+  },
+  {
+    id: "zampona-chuli",
+    nombre: "Zampoña Chuli",
+    categoria: "Viento",
+    precio: 220,
+    imagen: "/img/chuli.png",
+    audio: "/audio/zampona-chuli.mp3",
+    descripcion: "Pequeña y aguda, brilla por encima de las demás.",
+    caracteristicas: ["Tubos cortos", "Registro agudo", "Ligera y resistente"],
+  },
+  {
+    id: "zampona-malta",
+    nombre: "Zampoña Malta",
+    categoria: "Viento",
+    precio: 280,
+    imagen: "/img/malta.png",
+    audio: "/audio/zampona-malta.mp3",
+    descripcion: "Tamaño mediano, la más usada en conjuntos de sikuris.",
+    caracteristicas: ["Registro medio", "Caña seleccionada", "Ira y arca"],
+  },
+  {
+    id: "quena",
+    nombre: "Quena Andina",
+    categoria: "Viento",
+    precio: 180,
+    imagen: "/img/quena.png",
+    audio: "/audio/quena.mp3",
+    descripcion: "Flauta andina de sonido dulce y melancólico.",
+    caracteristicas: ["Caña tallada", "6 agujeros y 1 de pulgar", "Afinación en sol"],
+  },
+
+  // ----- Más percusión -----
+  {
+    id: "bombo-andino",
+    nombre: "Bombo Andino",
+    categoria: "Percusión",
+    precio: 650,
+    imagen: "/img/bombo.png",
+    audio: "/audio/bombo-andino.mp3",
+    descripcion: "Golpe grave y potente para la música folclórica.",
+    caracteristicas: ["Parches de cuero", "Aro de madera", "Incluye baqueta"],
+  },
+
+  // ----- Equipamiento y materiales -----
+  {
+    id: "amplificador-guitarra",
+    nombre: "Amplificador 40W",
+    categoria: "Equipamiento",
+    precio: 1100,
+    imagen: "/img/aplificador.png",
+    descripcion: "Para que tu guitarra o bajo suene fuerte en ensayos.",
+    caracteristicas: ["40 vatios", "Efectos de distorsión y reverb", "Salida de auriculares"],
+  },
+  {
+    id: "microfono",
+    nombre: "Micrófono de Estudio",
+    categoria: "Equipamiento",
+    precio: 480,
+    imagen: "/img/microfono.png",
+    descripcion: "Graba tu voz e instrumentos con claridad.",
+    caracteristicas: ["Condensador", "Conexión USB", "Soporte incluido"],
+  },
+  {
+    id: "auriculares",
+    nombre: "Auriculares de Estudio",
+    categoria: "Equipamiento",
+    precio: 520,
+    imagen: "/img/auriculares.png",
+    descripcion: "Escucha cada detalle mientras practicas o grabas.",
+    caracteristicas: ["Cerrados", "Cable de 3 m", "Almohadillas cómodas"],
+  },
+  {
+    id: "afinador",
+    nombre: "Afinador Digital",
+    categoria: "Equipamiento",
+    precio: 90,
+    imagen: "/img/afinador.png",
+    descripcion: "Se sujeta al instrumento y afina en segundos.",
+    caracteristicas: ["Tipo pinza", "Pantalla a color", "Guitarra, bajo, ukelele y más"],
+  },
+  {
+    id: "atril",
+    nombre: "Atril para Partituras",
+    categoria: "Equipamiento",
+    precio: 150,
+    imagen: "/img/atril.png",
+    descripcion: "Mantén tus partituras a la altura de tus ojos.",
+    caracteristicas: ["Metálico", "Plegable", "Altura regulable"],
+  },
+  {
+    id: "funda-guitarra",
+    nombre: "Funda para Guitarra",
+    categoria: "Equipamiento",
+    precio: 220,
+    imagen: "/img/fondo.png",
+    descripcion: "Protege tu guitarra de golpes y del polvo.",
+    caracteristicas: ["Acolchada", "Correas tipo mochila", "Bolsillo para accesorios"],
+  },
+  {
+    id: "cuerdas-guitarra",
+    nombre: "Juego de Cuerdas",
+    categoria: "Equipamiento",
+    precio: 60,
+    imagen: "/img/cuerdas.png",
+    descripcion: "Repuesto de 6 cuerdas para guitarra acústica.",
+    caracteristicas: ["Bronce", "Calibre medio", "Larga duración"],
+  },
+  {
+    id: "cable-instrumento",
+    nombre: "Cable para Instrumento",
+    categoria: "Equipamiento",
+    precio: 70,
+    imagen: "/img/cable.png",
+    descripcion: "Conecta tu instrumento al amplificador sin ruidos.",
+    caracteristicas: ["3 metros", "Conectores de 6,3 mm", "Funda trenzada"],
+  },
+  {
+    id: "puas",
+    nombre: "Pack de Púas",
+    categoria: "Equipamiento",
+    precio: 25,
+    imagen: "/img/puas.png",
+    descripcion: "Púas de distintos grosores para probar tu estilo.",
+    caracteristicas: ["12 unidades", "Fina, media y gruesa", "Estuche pequeño"],
+  },
+
+  // ----- Monitoreo in-ear (auriculares KZ y accesorios) -----
+  // Sin "audio": son equipamiento, así que no tienen botón de sonido.
+  // Pon cada foto en public/img con el nombre que dice "imagen".
+  {
+    id: "kz-edx-pro-black",
+    nombre: "Auricular In Ear KZ EDX PRO Black",
+    categoria: "Equipamiento",
+    precio: 120,
+    imagen: "/img/kz-edx-pro-black.png",
+    descripcion: "Monitoreo in-ear para tocar en vivo o grabar, sin micrófono.",
+    caracteristicas: ["Driver dinámico de 10 mm", "Cable desmontable de 2 pines", "Color negro"],
+  },
+  {
+    id: "kz-edx-pro-cristal",
+    nombre: "Auricular In Ear KZ EDX PRO Cristal",
+    categoria: "Equipamiento",
+    precio: 120,
+    imagen: "/img/kz-edx-pro-cristal.png",
+    descripcion: "El mismo sonido del EDX PRO con carcasa transparente.",
+    caracteristicas: ["Driver dinámico de 10 mm", "Cable desmontable de 2 pines", "Carcasa transparente"],
+  },
+  {
+    id: "kz-edx-pro-cyan",
+    nombre: "Auricular In Ear KZ EDX PRO Cyan",
+    categoria: "Equipamiento",
+    precio: 120,
+    imagen: "/img/kz-edx-pro-cyan.png",
+    descripcion: "Monitoreo in-ear con un toque de color turquesa.",
+    caracteristicas: ["Driver dinámico de 10 mm", "Cable desmontable de 2 pines", "Color cyan"],
+  },
+  {
+    id: "kz-zsn-pro",
+    nombre: "Auricular In Ear KZ ZSN PRO",
+    categoria: "Equipamiento",
+    precio: 210,
+    imagen: "/img/kz-zsn-pro.png",
+    descripcion: "Sonido más detallado para músicos que necesitan escucharse bien.",
+    caracteristicas: ["Driver híbrido (dinámico + armadura)", "Carcasa de metal", "Cable desmontable"],
+  },
+  {
+    id: "kz-combo-edx-estuche",
+    nombre: "Combo KZ EDX PRO Black + Estuche",
+    categoria: "Equipamiento",
+    precio: 155,
+    imagen: "/img/kz-combo-edx-estuche.png",
+    descripcion: "Auriculares EDX PRO negros con su estuche ovalado: ahorras 3%.",
+    caracteristicas: ["2 productos incluidos", "Antes Bs. 160", "Estuche con cierre"],
+  },
+  {
+    id: "kz-estuche-rigido",
+    nombre: "Estuche Auricular KZ ABS Rígido",
+    categoria: "Equipamiento",
+    precio: 40,
+    imagen: "/img/kz-estuche-rigido.png",
+    descripcion: "Caja dura que protege tus in-ear de golpes y agua.",
+    caracteristicas: ["Plástico ABS", "9,5 × 7 × 4 cm", "Interior acolchado"],
+  },
+  {
+    id: "kz-estuche-ovalado",
+    nombre: "Estuche Auricular KZ Negro Ovalado",
+    categoria: "Equipamiento",
+    precio: 40,
+    imagen: "/img/kz-estuche-ovalado.png",
+    descripcion: "Estuche liviano con cierre para llevar en el bolsillo.",
+    caracteristicas: ["Semirrígido", "Cierre de cremallera", "Color negro"],
+  },
+  {
+    id: "kz-cable-repuesto",
+    nombre: "Cable de Repuesto KZ 2 Pines",
+    categoria: "Equipamiento",
+    precio: 45,
+    imagen: "/img/kz-cable-repuesto.png",
+    descripcion: "Cambia el cable de tus in-ear sin comprar otros nuevos.",
+    caracteristicas: ["Conector 2 pines", "Plug de 3,5 mm", "1,2 metros"],
+  },
+  {
+    id: "kz-almohadillas",
+    nombre: "Almohadillas de Silicona KZ",
+    categoria: "Equipamiento",
+    precio: 20,
+    imagen: "/img/kz-almohadillas.png",
+    descripcion: "Puntas de repuesto para que los in-ear se ajusten a tu oído.",
+    caracteristicas: ["3 pares", "Tallas S, M y L", "Silicona suave"],
+  },
+  {
+    id: "adaptador-6-3",
+    nombre: "Adaptador 3,5 mm a 6,3 mm",
+    categoria: "Equipamiento",
+    precio: 15,
+    imagen: "/img/adaptador-6-3.png",
+    descripcion: "Conecta tus auriculares a amplificadores, pianos y consolas.",
+    caracteristicas: ["Chapado en oro", "Estéreo", "Rosca de seguridad"],
   },
 ];

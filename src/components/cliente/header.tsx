@@ -5,13 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ENLACES, NOMBRE_MARCA } from "./enlaces";
 import { useCarrito } from "./carrito";
-
-// Píxeles de scroll desde los que la barra empieza a esconderse
+import { useSesion } from "./sesion";
+import SelectorTema from "./selectortema";
 const UMBRAL = 80;
 
 export default function Header() {
   const ruta = usePathname();
   const { cantidadTotal, abrir } = useCarrito();
+  const { usuario, listo, cerrarSesion } = useSesion();
   const [visible, setVisible] = useState(true);
   const ultimo = useRef(0);
 
@@ -28,9 +29,15 @@ export default function Header() {
 
   return (
     <header className="header" data-visible={visible}>
-      <Link href="/" className="logo">
-        {NOMBRE_MARCA}
+      <Link href="/" className="logo-header">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/artistas/logo.png"
+          alt={NOMBRE_MARCA}
+          style={{ height: "40px", width: "auto", display: "block" }}
+        />
       </Link>
+
 
       <nav className="nav" aria-label="Principal">
         {ENLACES.map((e) => (
@@ -45,6 +52,10 @@ export default function Header() {
       </nav>
 
       <div className="header-acciones">
+        {/* En celular el pie del menú no se ve: el tema se cambia desde aquí */}
+        <div className="tema-movil">
+          <SelectorTema />
+        </div>
         <button
           type="button"
           className="carrito-boton"
@@ -74,12 +85,34 @@ export default function Header() {
             </span>
           )}
         </button>
-        <Link href="/login?rol=admin" className="boton boton-borde">
-          Admin
-        </Link>
-        <Link href="/login?rol=cliente" className="boton">
-          Cliente
-        </Link>
+
+        {listo &&
+          (usuario ? (
+            <>
+              {usuario.rol === "admin" && (
+                <Link href="/admin" className="boton">
+                  Administración
+                </Link>
+              )}
+              <span className="header-usuario">Hola, {usuario.nombre}</span>
+              <button
+                type="button"
+                className="boton boton-borde"
+                onClick={cerrarSesion}
+              >
+                Salir
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href="/login?rol=admin" className="boton boton-borde">
+                Admin
+              </Link>
+              <Link href="/login?rol=cliente" className="boton">
+                Cliente
+              </Link>
+            </>
+          ))}
       </div>
     </header>
   );

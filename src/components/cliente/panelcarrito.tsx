@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useCarrito } from "./carrito";
+import { useSesion } from "./sesion";
+import JuegoCupon from "./JuegoCupon";
 import { formatearPrecio } from "@/lib/formato";
 
 export default function PanelCarrito() {
@@ -10,18 +12,30 @@ export default function PanelCarrito() {
     items,
     total,
     cantidadTotal,
+    ultimoPedido,
     abierto,
     cerrar,
     cambiarCantidad,
     quitar,
     vaciar,
+    comprar,
   } = useCarrito();
+  const { usuario } = useSesion();
   const botonCerrar = useRef<HTMLButtonElement>(null);
+  const [jugando, setJugando] = useState(false);
+  const jugandoRef = useRef(false);
+
+  useEffect(() => {
+    jugandoRef.current = jugando;
+  }, [jugando]);
+
+  const salirDelJuego = useCallback(() => setJugando(false), []);
 
   useEffect(() => {
     if (!abierto) return;
     const alTecla = (e: KeyboardEvent) => {
-      if (e.key === "Escape") cerrar();
+      // Si el cupón está abierto, Escape solo cierra el cupón
+      if (e.key === "Escape" && !jugandoRef.current) cerrar();
     };
     document.addEventListener("keydown", alTecla);
     const previo = document.body.style.overflow;
@@ -45,7 +59,9 @@ export default function PanelCarrito() {
         aria-labelledby="carrito-titulo"
       >
         <div className="carrito-cabecera">
-          <h2 id="carrito-titulo">Tu carrito ({cantidadTotal})</h2>
+          <h2 id="carrito-titulo">
+            {ultimoPedido ? "Compra realizada" : `Tu carrito (${cantidadTotal})`}
+          </h2>
           <button
             ref={botonCerrar}
             type="button"
@@ -57,11 +73,57 @@ export default function PanelCarrito() {
           </button>
         </div>
 
-        {items.length === 0 ? (
+        {ultimoPedido ? (
+          <div className="compra-ok" role="status">
+            <div className="compra-ok-cabecera">
+              <span className="compra-ok-marca" aria-hidden="true">
+                ✓
+              </span>
+              <p className="compra-ok-titulo">¡Gracias por tu compra, {ultimoPedido.cliente}!</p>
+              <p className="carrito-item-precio">
+                Pedido {ultimoPedido.id} ·{" "}
+                {new Date(ultimoPedido.fecha).toLocaleString("es", {
+                  dateStyle: "medium",
+                  timeStyle: "short",
+                })}
+              </p>
+              <span className="estado estado-pagado">Comprado ✓</span>
+            </div>
+
+            <ul className="compra-ok-lista">
+              {ultimoPedido.items.map((i) => (
+                <li key={i.id}>
+                  <span>
+                    {i.cantidad} × {i.nombre}
+                  </span>
+                  <span>{formatearPrecio(i.precio * i.cantidad)}</span>
+                </li>
+              ))}
+            </ul>
+
+            {!!ultimoPedido.descuento && ultimoPedido.subtotal !== undefined && (
+              <p className="carrito-item-precio compra-ok-descuento">
+                <span>Cupón de dados −{ultimoPedido.descuento}%</span>
+                <span>
+                  −{formatearPrecio(ultimoPedido.subtotal - ultimoPedido.total)}
+                </span>
+              </p>
+            )}
+
+            <p className="carrito-total">
+              <span>TOTAL PAGADO</span>
+              <span>{formatearPrecio(ultimoPedido.total)}</span>
+            </p>
+
+            <Link href="/catalogo" className="boton" onClick={cerrar}>
+              SEGUIR COMPRANDO
+            </Link>
+          </div>
+        ) : items.length === 0 ? (
           <div className="carrito-vacio">
             <p>Tu carrito está vacío.</p>
             <Link href="/catalogo" className="boton" onClick={cerrar}>
-              Ver el catálogo
+              VER EL CATALOGO
             </Link>
           </div>
         ) : (
@@ -116,16 +178,43 @@ export default function PanelCarrito() {
                 <span>Total</span>
                 <span>{formatearPrecio(total)}</span>
               </p>
-              <button type="button" className="boton" disabled>
-                Finalizar compra (próximamente)
-              </button>
+
+              {usuario ? (
+                <button
+                  type="button"
+                  className="boton"
+                  onClick={() => setJugando(true)}
+                >
+                  Finalizar compra
+                </button>
+              ) : (
+                <Link
+                  href="/login?rol=cliente"
+                  className="boton"
+                  onClick={cerrar}
+                >
+                  UPSI NECESITAS INICIAR SESIÓN
+                </Link>
+              )}
+
               <button type="button" className="carrito-vaciar" onClick={vaciar}>
-                Vaciar carrito
+                VACIAR CARRITO
               </button>
             </div>
           </>
         )}
       </aside>
+
+      {jugando && usuario && (
+        <JuegoCupon
+          total={total}
+          onCancelar={salirDelJuego}
+          onTerminar={(descuento) => {
+            setJugando(false);
+            comprar(usuario.nombre, descuento);
+          }}
+        />
+      )}
     </>
   );
 }

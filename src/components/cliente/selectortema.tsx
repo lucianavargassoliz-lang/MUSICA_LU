@@ -8,8 +8,12 @@ export default function SelectorTema() {
   const [tema, setTema] = useState<Tema>("oscuro");
 
   useEffect(() => {
-    const guardado = document.documentElement.dataset.tema;
-    setTema(guardado === "claro" ? "claro" : "oscuro");
+    const html = document.documentElement;
+    const leer = () => setTema(html.dataset.tema === "claro" ? "claro" : "oscuro");
+    leer();
+    const observador = new MutationObserver(leer);
+    observador.observe(html, { attributes: true, attributeFilter: ["data-tema"] });
+    return () => observador.disconnect();
   }, []);
 
   const cambiar = (nuevo: Tema) => {

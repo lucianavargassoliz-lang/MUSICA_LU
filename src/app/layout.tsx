@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
+import { DM_Sans, Unbounded } from "next/font/google";
 import "./globals.css";
+import { SesionProvider } from "@/components/cliente/sesion";
+import { CarritoProvider } from "@/components/cliente/carrito";
 
-const roboto = Roboto({
+// DM Sans: textos, menús y botones
+const textos = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
   variable: "--fuente",
+});
+
+// Unbounded: títulos, logo y precios
+const titulos = Unbounded({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--fuente-display",
 });
 
 export const metadata: Metadata = {
@@ -27,7 +36,11 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={roboto.variable}>{children}</body>
+      <body className={`${textos.variable} ${titulos.variable}`}>
+        <SesionProvider>
+          <CarritoProvider>{children}</CarritoProvider>
+        </SesionProvider>
+      </body>
     </html>
   );
 }

@@ -3,6 +3,7 @@ import MenuDesplegable from "@/components/cliente/menudesplegable";
 import Footer from "@/components/cliente/footer";
 import PanelCarrito from "@/components/cliente/panelcarrito";
 import { CarritoProvider } from "@/components/cliente/carrito";
+import { BotonMusica, MusicaFondoProvider } from "@/components/cliente/MusicaFondo";
 
 export default function ClienteLayout({
   children,
@@ -11,6 +12,7 @@ export default function ClienteLayout({
 }) {
   return (
     <CarritoProvider>
+      <MusicaFondoProvider>
       <div className="app">
         <div className="fondo" aria-hidden="true" />
         <Header />
@@ -21,6 +23,8 @@ export default function ClienteLayout({
         <Footer />
       </div>
       <PanelCarrito />
+      <BotonMusica flotante />
+      </MusicaFondoProvider>
     </CarritoProvider>
   );
 }
