@@ -42,7 +42,7 @@ export default function Header() {
         <img
           src="/artistas/logo.png"
           alt={NOMBRE_MARCA}
-          style={{ height: "40px", width: "auto", display: "block" }}
+          style={{ height: "52px", width: "auto", display: "block" }}
         />
       </Link>
 
