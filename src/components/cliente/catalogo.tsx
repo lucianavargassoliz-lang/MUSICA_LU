@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CATEGORIAS, PRODUCTOS, type Producto } from "@/data/productos";
+import { CATEGORIAS, type Producto } from "@/data/productos";
 import TarjetaProducto from "./tarjetaproducto";
 
 type Filtro = "Todos" | (typeof CATEGORIAS)[number];
@@ -20,10 +20,13 @@ function coincide(p: Producto, busqueda: string) {
     .every((palabra) => texto.includes(palabra));
 }
 
-export default function Catalogo({ busqueda = "" }: { busqueda?: string }) {
+// Los productos llegan desde la página, que los lee del db.json
+type Props = { busqueda?: string; productos: Producto[] };
+
+export default function Catalogo({ busqueda = "", productos }: Props) {
   const [filtro, setFiltro] = useState<Filtro>("Todos");
 
-  const lista = PRODUCTOS.filter(
+  const lista = productos.filter(
     (p) =>
       (filtro === "Todos" || p.categoria === filtro) &&
       (!busqueda || coincide(p, busqueda))

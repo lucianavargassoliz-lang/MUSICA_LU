@@ -1,4 +1,6 @@
-import { PRODUCTOS } from "@/data/productos";
+"use client";
+
+import { useEffect, useState } from "react";
 import { formatearPrecio } from "@/lib/formato";
 
 type Props = {
@@ -13,6 +15,15 @@ export default function MetricasCards({
   pedidosMes,
 }: Props) {
   const ticket = pedidosMes > 0 ? Math.round(ventasMes / pedidosMes) : 0;
+
+  // Cuántos productos hay en el db.json
+  const [cantidadProductos, setCantidadProductos] = useState<number | null>(null);
+  useEffect(() => {
+    fetch("/api/productos")
+      .then((r) => r.json())
+      .then((lista) => Array.isArray(lista) && setCantidadProductos(lista.length))
+      .catch(() => {});
+  }, []);
 
   const metricas = [
     {
@@ -32,7 +43,7 @@ export default function MetricasCards({
     },
     {
       titulo: "Productos en catálogo",
-      valor: String(PRODUCTOS.length),
+      valor: cantidadProductos === null ? "…" : String(cantidadProductos),
       detalle: "Instrumentos a la venta",
     },
   ];

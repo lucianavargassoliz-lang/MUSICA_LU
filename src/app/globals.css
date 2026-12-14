@@ -2994,3 +2994,62 @@ html:not([data-tema="claro"]) .logo-header img {
 .calificar-emoji {
   font-size: 2.6rem;
 }
+
+/* ===== Admin: formulario de productos ===== */
+.producto-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.campo-ancho {
+  grid-column: 1 / -1;
+}
+
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--borde);
+  background: var(--vidrio);
+  color: var(--texto);
+  font: inherit;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo select option {
+  background: var(--vidrio-fuerte);
+  color: var(--texto);
+}
+
+.producto-form-pie {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.producto-form-mensaje {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.admin-volver {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.admin-acciones {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-acciones .boton {
+  text-decoration: none;
+}

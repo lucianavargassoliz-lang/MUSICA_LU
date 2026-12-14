@@ -8,7 +8,7 @@ import SelectorTema from "@/components/cliente/selectortema";
 
 const ENLACES_ADMIN = [
   { href: "/admin", texto: "Dashboard", listo: true },
-  { href: "/admin/productos", texto: "Productos", listo: false },
+  { href: "/admin/productos", texto: "Productos", listo: true },
   { href: "/admin/canciones", texto: "Canciones", listo: false },
   { href: "/admin/ventas", texto: "Ventas", listo: false },
 ];

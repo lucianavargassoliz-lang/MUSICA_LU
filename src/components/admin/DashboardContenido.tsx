@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import MetricasCards from "./MetricasCards";
 import GraficoVentas from "./GraficoVentas";
 import BorrarConfirmar from "./BorrarConfirmar";
@@ -21,6 +22,12 @@ export default function DashboardContenido() {
           ? ` (${d.totalPedidos} ${d.totalPedidos === 1 ? "compra" : "compras"} guardadas en db.json).`
           : ". Todavía no hay compras."}
       </p>
+
+      <div className="admin-acciones">
+        <Link href="/admin/productos" className="boton">
+          + Agregar productos
+        </Link>
+      </div>
 
       <MetricasCards
         ventasMes={d.ventasMes}

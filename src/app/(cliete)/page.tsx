@@ -1,13 +1,19 @@
-import { OFERTAS_IDS, PRODUCTOS } from "@/data/productos";
+import { OFERTAS_IDS } from "@/data/productos";
+import { leerProductos } from "@/lib/db";
 import HeroInicio from "@/components/cliente/HeroInicio";
 import TarjetaProducto from "@/components/cliente/tarjetaproducto";
 
-// Las ofertas del día salen de data/productos.ts (cambia OFERTAS_IDS para elegir otras)
-const OFERTAS = OFERTAS_IDS.map((id) => PRODUCTOS.find((p) => p.id === id)).filter(
-  (p) => p !== undefined
-);
+// Se lee el db.json en cada visita, así los cambios se ven al recargar
+export const dynamic = "force-dynamic";
 
-export default function InicioPage() {
+export default async function InicioPage() {
+  const productos = await leerProductos();
+
+  // Las ofertas del día (cambia OFERTAS_IDS en data/productos.ts para elegir otras)
+  const ofertas = OFERTAS_IDS.map((id) => productos.find((p) => p.id === id)).filter(
+    (p) => p !== undefined
+  );
+
   return (
     <>
       <HeroInicio />
@@ -19,7 +25,7 @@ export default function InicioPage() {
 
         {/* Mismas tarjetas que el Catálogo, con botón para agregar al carrito */}
         <div className="catalogo-rejilla">
-          {OFERTAS.map((p) => (
+          {ofertas.map((p) => (
             <TarjetaProducto key={p.id} producto={p} />
           ))}
         </div>
