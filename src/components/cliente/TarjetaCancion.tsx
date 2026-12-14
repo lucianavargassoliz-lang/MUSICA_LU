@@ -52,17 +52,20 @@ export default function TarjetaCancion({ cancion, artista, codigo }: Props) {
       id: `cancion-${cancion.id}`,
       nombre: `${cancion.titulo} — ${artista.nombre}`,
       precio: cancion.precio,
-      imagen: `/portadas/${cancion.id}.jpg`,
+      imagen: cancion.imagen,
     });
     setAgregada(true);
     if (temporizador.current) clearTimeout(temporizador.current);
     temporizador.current = setTimeout(() => setAgregada(false), 1500);
   };
 
+  // Portada: primero la imagen de la canción (campo "imagen" en canciones.ts).
+  // Si ese archivo no existe, se ve la foto del artista (public/artistas).
+  const fotoArtista = `/artistas/${encodeURIComponent(artista.imagen || `${artista.slug}.jpg`)}`;
   const estilo = {
     "--c1": artista.colores[0],
     "--c2": artista.colores[1],
-    "--portada": `url("/portadas/${cancion.id}.jpg")`,
+    "--portada": `url("${cancion.imagen}"), url("${fotoArtista}")`,
   } as React.CSSProperties;
 
   return (

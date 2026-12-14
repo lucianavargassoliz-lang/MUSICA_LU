@@ -25,7 +25,7 @@ export const ARTISTAS: Artista[] = [
     imagen: "ariana-grande.jpg",
   },
   {
-    slug: "bilieelichs",
+    slug: "billie-eilish",
     nombre: "Billie Eilish",
     genero: "Pop alternativo",
     origen: "Los Ángeles, EE. UU.",
@@ -58,7 +58,7 @@ export const ARTISTAS: Artista[] = [
     imagen: "coldplay.jpg",
   },
   {
-    slug: "ed sherean",
+    slug: "ed-sheeran",
     nombre: "Ed Sheeran",
     genero: "Pop y folk",
     origen: "Halifax, Reino Unido",
@@ -69,7 +69,7 @@ export const ARTISTAS: Artista[] = [
     imagen: "ed sherean.jpg",
   },
   {
-    slug: "justinbieber",
+    slug: "justin-bieber",
     nombre: "Justin Bieber",
     genero: "Pop",
     origen: "Ontario, Canadá",
@@ -102,7 +102,7 @@ export const ARTISTAS: Artista[] = [
     imagen: "mana.jpg",
   },
   {
-    slug: "Queen",
+    slug: "queen",
     nombre: "Queen",
     genero: "Rock",
     origen: "Londres, Reino Unido",
@@ -113,7 +113,7 @@ export const ARTISTAS: Artista[] = [
     imagen: "Queen.jpg",
   },
   {
-    slug: "The-Beatles",
+    slug: "the-beatles",
     nombre: "The Beatles",
     genero: "Rock y pop",
     origen: "Liverpool, Reino Unido",
@@ -146,7 +146,7 @@ export const ARTISTAS: Artista[] = [
     imagen: "shakira.jpg",
   },
   {
-    slug: "sodastereo",
+    slug: "soda-stereo",
     nombre: "Soda Stereo",
     genero: "Rock en español",
     origen: "Buenos Aires, Argentina",

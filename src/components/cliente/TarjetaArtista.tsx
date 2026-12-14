@@ -5,19 +5,14 @@ import type { Artista } from "@/data/artistas";
 
 type Props = {
   artista: Artista;
-  exitos: string[]; // títulos de sus canciones
+  exitos: string[]; 
 };
-
-// Tarjeta que gira: delante el artista, detrás su historia.
-// Con mouse gira al pasar el cursor; en pantallas táctiles, al tocarla.
 export default function TarjetaArtista({ artista, exitos }: Props) {
   const [volteada, setVolteada] = useState(false);
 
   const estilo = {
     "--c1": artista.colores[0],
     "--c2": artista.colores[1],
-    // Usa el archivo de "imagen" (o <slug>.jpg si no hay). encodeURIComponent
-    // permite nombres con espacios, como "ed sherean.jpg".
     "--foto": `url("/artistas/${encodeURIComponent(artista.imagen || `${artista.slug}.jpg`)}")`,
   } as React.CSSProperties;
 

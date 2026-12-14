@@ -7,6 +7,7 @@ import { ENLACES, NOMBRE_MARCA } from "./enlaces";
 import { useCarrito } from "./carrito";
 import { useSesion } from "./sesion";
 import SelectorTema from "./selectortema";
+import CalificarSalida from "./CalificarSalida";
 const UMBRAL = 80;
 
 export default function Header() {
@@ -14,6 +15,13 @@ export default function Header() {
   const { cantidadTotal, abrir } = useCarrito();
   const { usuario, listo, cerrarSesion } = useSesion();
   const [visible, setVisible] = useState(true);
+  const [calificando, setCalificando] = useState(false);
+
+  // El cliente califica la página antes de salir; el admin sale directo
+  const alSalir = () => {
+    if (usuario?.rol === "cliente") setCalificando(true);
+    else cerrarSesion();
+  };
   const ultimo = useRef(0);
 
   useEffect(() => {
@@ -94,14 +102,23 @@ export default function Header() {
                   Administración
                 </Link>
               )}
-              <span className="header-usuario">Hola, {usuario.nombre}</span>
+              <span className="header-usuario">{usuario.nombre}</span>
               <button
                 type="button"
                 className="boton boton-borde"
-                onClick={cerrarSesion}
+                onClick={alSalir}
               >
                 Salir
               </button>
+              <CalificarSalida
+                abierta={calificando}
+                usuario={usuario.usuario}
+                alCancelar={() => setCalificando(false)}
+                alTerminar={() => {
+                  setCalificando(false);
+                  cerrarSesion();
+                }}
+              />
             </>
           ) : (
             <>

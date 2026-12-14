@@ -9,7 +9,7 @@ import {
   useState,
 } from "react";
 
-const ARCHIVO = "/audio/canciones/BILLIE.ogg";
+const ARCHIVO = "/audio/canciones/GooGooo.mp3";
 const VOLUMEN = 0.1000;
 const CLAVE = "musica-fondo"; 
 

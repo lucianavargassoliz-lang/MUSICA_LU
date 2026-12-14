@@ -43,7 +43,9 @@ export default function ImagenProducto({ src, alt }: { src: string; alt: string 
       src={sinFondo ?? src}
       alt={alt}
       onError={() => setFalta(true)}
-      style={{ opacity: listo ? 1 : 0, transition: "opacity 0.25s ease" }}
+      // Invisible solo mientras se quita el fondo; luego aparece de golpe
+      // (sin transición, para que nunca se quede trabada en invisible)
+      style={listo ? undefined : { visibility: "hidden" }}
     />
   );
 }

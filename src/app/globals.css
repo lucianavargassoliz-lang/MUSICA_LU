@@ -2895,3 +2895,102 @@ html:not([data-tema="claro"]) .logo-header img {
   background: linear-gradient(135deg, var(--rosa), #8b5cf6);
   box-shadow: 0 4px 12px rgba(232, 71, 154, 0.35);
 }
+
+/* ===== Ventana de calificación al salir (cliente) ===== */
+.calificar {
+  margin: auto;
+  width: min(26rem, calc(100% - 2rem));
+  padding: 1.75rem 1.5rem 1.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 1.25rem;
+  background: var(--vidrio-fuerte);
+  color: var(--texto);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(232, 71, 154, 0.2);
+}
+
+.calificar[open] {
+  animation: calificar-entra 0.25s ease-out;
+}
+
+.calificar::backdrop {
+  background: rgba(4, 11, 18, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes calificar-entra {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.calificar h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.calificar-sub,
+.calificar-texto {
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+}
+
+.calificar-cerrar {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.8rem;
+  border: none;
+  background: none;
+  color: var(--texto-suave);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.calificar-estrellas {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 1.1rem 0 0.4rem;
+}
+
+.calificar-estrellas button {
+  border: none;
+  background: none;
+  font-size: 2.4rem;
+  line-height: 1;
+  cursor: pointer;
+  color: rgba(157, 184, 201, 0.35);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.calificar-estrellas button.activa {
+  color: #fbbf24;
+  text-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
+}
+
+.calificar-estrellas button:hover,
+.calificar-estrellas button:focus-visible {
+  transform: scale(1.15);
+  outline: none;
+}
+
+.calificar-acciones {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.calificar-acciones .boton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.calificar-gracias {
+  padding: 1rem 0;
+}
+
+.calificar-emoji {
+  font-size: 2.6rem;
+}
