@@ -18,7 +18,7 @@ export default function DashboardContenido() {
       <p className="subtitulo-pagina">
         Resumen e informes de las compras hechas en la página
         {d.totalPedidos > 0
-          ? ` (${d.totalPedidos} ${d.totalPedidos === 1 ? "compra" : "compras"} en este navegador).`
+          ? ` (${d.totalPedidos} ${d.totalPedidos === 1 ? "compra" : "compras"} guardadas en db.json).`
           : ". Todavía no hay compras."}
       </p>
 

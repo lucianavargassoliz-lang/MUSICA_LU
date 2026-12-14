@@ -5,12 +5,11 @@ import { NOMBRE_MARCA } from "./enlaces";
 
 // Ventana que aparece cuando un cliente pulsa "Salir":
 // pide una calificación de 1 a 5 estrellas y luego cierra la sesión.
-// Las calificaciones se guardan en el navegador (localStorage, clave "calificaciones").
+// Las calificaciones se guardan en el db.json (a través de /api/calificaciones).
 
 const TEXTOS = ["", "Muy mala", "Mala", "Regular", "Buena", "¡Excelente!"];
-const CLAVE = "calificaciones";
 
-export type Calificacion = { usuario: string; estrellas: number; fecha: string };
+export type Calificacion = { id: string; usuario: string; estrellas: number; fecha: string };
 
 type Props = {
   abierta: boolean;
@@ -40,11 +39,17 @@ export default function CalificarSalida({ abierta, usuario, alTerminar, alCancel
 
   const enviar = () => {
     if (!estrellas) return;
-    try {
-      const lista: Calificacion[] = JSON.parse(localStorage.getItem(CLAVE) || "[]");
-      lista.push({ usuario, estrellas, fecha: new Date().toISOString() });
-      localStorage.setItem(CLAVE, JSON.stringify(lista));
-    } catch {}
+    const nueva: Calificacion = {
+      id: `C-${Date.now()}`,
+      usuario,
+      estrellas,
+      fecha: new Date().toISOString(),
+    };
+    fetch("/api/calificaciones", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(nueva),
+    }).catch(() => {});
     setEnviada(true);
     // Un momento para ver el "¡Gracias!" y luego se cierra la sesión
     setTimeout(alTerminar, 1200);

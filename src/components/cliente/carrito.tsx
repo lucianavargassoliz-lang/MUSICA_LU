@@ -47,7 +47,7 @@ type ContextoCarrito = {
 };
 const Contexto = createContext<ContextoCarrito | null>(null);
 const CLAVE = "carrito";
-const CLAVE_PEDIDOS = "pedidos";
+const API_PEDIDOS = "/api/pedidos";
 const MAX_POR_PRODUCTO = 99;
 
 export function CarritoProvider({ children }: { children: React.ReactNode }) {
@@ -58,28 +58,29 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
   const [abierto, setAbierto] = useState(false);
   useEffect(() => {
     try {
+      // El carrito es de cada persona: se queda en su navegador
       const guardado = localStorage.getItem(CLAVE);
       if (guardado) {
         const datos = JSON.parse(guardado);
         if (Array.isArray(datos)) setItems(datos);
       }
-      const guardados = localStorage.getItem(CLAVE_PEDIDOS);
-      if (guardados) {
-        const datos = JSON.parse(guardados);
-        if (Array.isArray(datos)) setPedidos(datos);
-      }
     } catch {}
     setListo(true);
+
+    // Los pedidos se leen del db.json (a través de /api/pedidos)
+    fetch(API_PEDIDOS)
+      .then((r) => r.json())
+      .then((datos) => Array.isArray(datos) && setPedidos(datos))
+      .catch(() => {});
   }, []);
 
-  // Guardar cada cambio
+  // Guardar el carrito en cada cambio
   useEffect(() => {
     if (!listo) return;
     try {
       localStorage.setItem(CLAVE, JSON.stringify(items));
-      localStorage.setItem(CLAVE_PEDIDOS, JSON.stringify(pedidos));
     } catch {}
-  }, [items, pedidos, listo]);
+  }, [items, listo]);
 
   const abrir = useCallback(() => setAbierto(true), []);
   const cerrar = useCallback(() => {
@@ -142,13 +143,24 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
     setPedidos([nuevo, ...pedidos]);
     setItems([]);
     setUltimoPedido(nuevo);
+    // Guardarlo en el db.json
+    fetch(API_PEDIDOS, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(nuevo),
+    }).catch(() => {});
     return nuevo;
   };
 
-  const eliminarPedido = (id: string) =>
+  const eliminarPedido = (id: string) => {
     setPedidos((prev) => prev.filter((p) => p.id !== id));
+    fetch(`${API_PEDIDOS}?id=${encodeURIComponent(id)}`, { method: "DELETE" }).catch(() => {});
+  };
 
-  const vaciarPedidos = () => setPedidos([]);
+  const vaciarPedidos = () => {
+    setPedidos([]);
+    fetch(API_PEDIDOS, { method: "DELETE" }).catch(() => {});
+  };
 
   return (
     <Contexto.Provider
