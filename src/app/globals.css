@@ -2946,6 +2946,16 @@ html:not([data-tema="claro"]) .logo-header img {
   cursor: pointer;
 }
 
+.calificar-nombre {
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.calificar-nombre input:focus-visible {
+  outline: 2px solid var(--rosa);
+  outline-offset: 1px;
+}
+
 .calificar-estrellas {
   display: flex;
   justify-content: center;

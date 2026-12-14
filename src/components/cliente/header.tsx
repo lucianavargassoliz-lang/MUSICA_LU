@@ -113,6 +113,7 @@ export default function Header() {
               <CalificarSalida
                 abierta={calificando}
                 usuario={usuario.usuario}
+                nombreInicial={usuario.nombre}
                 alCancelar={() => setCalificando(false)}
                 alTerminar={() => {
                   setCalificando(false);
