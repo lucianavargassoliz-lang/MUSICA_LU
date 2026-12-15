@@ -482,6 +482,20 @@
   ],
   "calificaciones": [
     {
+      "id": "C-1797303536715",
+      "usuario": "cliente",
+      "nombre": "Cliente",
+      "estrellas": 5,
+      "fecha": "2026-12-15T02:58:56.715Z"
+    },
+    {
+      "id": "C-1797300051812",
+      "usuario": "cliente",
+      "nombre": "Luciana Vargas soliz",
+      "estrellas": 5,
+      "fecha": "2026-12-15T02:00:51.812Z"
+    },
+    {
       "id": "C-1797294267818",
       "usuario": "cliente",
       "nombre": "Cliente",

@@ -3180,3 +3180,23 @@ html:not([data-tema="claro"]) .logo-header img {
   list-style: none;
   font-size: 0.85rem;
 }
+
+/* ===== Admin: calificaciones de clientes ===== */
+.panel-calificaciones {
+  margin-bottom: 1.25rem;
+}
+
+.calificaciones-lista {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.estrellas {
+  color: #fbbf24;
+  letter-spacing: 0.1em;
+}
+
+.estrellas i {
+  color: rgba(157, 184, 201, 0.35);
+  font-style: normal;
+}

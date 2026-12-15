@@ -4,6 +4,7 @@ import Link from "next/link";
 import MetricasCards from "./MetricasCards";
 import GraficoVentas from "./GraficoVentas";
 import BorrarConfirmar from "./BorrarConfirmar";
+import PanelCalificaciones from "./PanelCalificaciones";
 import { useDatosVentas } from "./useDatosVentas";
 import { useCarrito } from "@/components/cliente/carrito";
 import { formatearPrecio } from "@/lib/formato";
@@ -73,6 +74,8 @@ export default function DashboardContenido() {
           )}
         </section>
       </div>
+
+      <PanelCalificaciones />
 
       <section className="panel" aria-labelledby="t-ultimas">
         <div className="panel-cabecera">
