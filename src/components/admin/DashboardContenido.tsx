@@ -27,6 +27,9 @@ export default function DashboardContenido() {
         <Link href="/admin/productos" className="boton">
           + Agregar productos
         </Link>
+        <Link href="/admin/ventas" className="boton boton-borde">
+          Ver todas las compras
+        </Link>
       </div>
 
       <MetricasCards
@@ -94,6 +97,7 @@ export default function DashboardContenido() {
                   <th>PRODUCTO</th>
                   <th className="num">CANT.</th>
                   <th className="num">TOTAL</th>
+                  <th>PAGO</th>
                   <th>ESTADO</th>
                   <th>ACCIONES</th>
                 </tr>
@@ -107,6 +111,10 @@ export default function DashboardContenido() {
                     <td>{v.producto}</td>
                     <td className="num">{v.cantidad}</td>
                     <td className="num">{formatearPrecio(v.total)}</td>
+                    <td className="metodo-pago">
+                      {v.metodoPago}
+                      {v.detallePago && <small>{v.detallePago}</small>}
+                    </td>
                     <td>
                       <span className={`estado estado-${v.estado.toLowerCase()}`}>
                         {v.estado}

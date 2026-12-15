@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCarrito } from "./carrito";
 import { useSesion } from "./sesion";
 import JuegoCupon from "./JuegoCupon";
+import ElegirPago from "./ElegirPago";
 import { formatearPrecio } from "@/lib/formato";
 
 export default function PanelCarrito() {
@@ -25,11 +26,15 @@ export default function PanelCarrito() {
   const [jugando, setJugando] = useState(false);
   const jugandoRef = useRef(false);
 
+  // Después del cupón se elige cómo pagar (tarjeta o QR)
+  const [descuentoGanado, setDescuentoGanado] = useState<number | null>(null);
+
   useEffect(() => {
-    jugandoRef.current = jugando;
-  }, [jugando]);
+    jugandoRef.current = jugando || descuentoGanado !== null;
+  }, [jugando, descuentoGanado]);
 
   const salirDelJuego = useCallback(() => setJugando(false), []);
+  const salirDelPago = useCallback(() => setDescuentoGanado(null), []);
 
   useEffect(() => {
     if (!abierto) return;
@@ -114,6 +119,13 @@ export default function PanelCarrito() {
               <span>TOTAL PAGADO</span>
               <span>{formatearPrecio(ultimoPedido.total)}</span>
             </p>
+
+            {ultimoPedido.metodoPago && (
+              <p className="carrito-item-precio compra-ok-descuento">
+                <span>Pagado con {ultimoPedido.metodoPago === "QR" ? "QR 📱" : "tarjeta 💳"}</span>
+                <span>{ultimoPedido.detallePago}</span>
+              </p>
+            )}
 
             <Link href="/catalogo" className="boton" onClick={cerrar}>
               SEGUIR COMPRANDO
@@ -211,7 +223,18 @@ export default function PanelCarrito() {
           onCancelar={salirDelJuego}
           onTerminar={(descuento) => {
             setJugando(false);
-            comprar(usuario.nombre, descuento);
+            setDescuentoGanado(descuento);
+          }}
+        />
+      )}
+
+      {descuentoGanado !== null && usuario && (
+        <ElegirPago
+          total={Math.round(total * (1 - descuentoGanado / 100))}
+          onCancelar={salirDelPago}
+          onPagar={(pago) => {
+            comprar(usuario.nombre, descuentoGanado, pago);
+            setDescuentoGanado(null);
           }}
         />
       )}

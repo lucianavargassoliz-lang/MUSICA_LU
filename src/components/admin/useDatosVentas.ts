@@ -11,6 +11,8 @@ export type FilaVenta = {
   cantidad: number;
   total: number;
   estado: string;
+  metodoPago: string;
+  detallePago: string;
 };
 const fechaCorta = (iso: string) => {
   const d = new Date(iso);
@@ -18,7 +20,7 @@ const fechaCorta = (iso: string) => {
   const mm = String(d.getMonth() + 1).padStart(2, "0");
   return `${dd}/${mm}/${d.getFullYear()}`;
 };
-const filaDePedido = (p: Pedido): FilaVenta => ({
+export const filaDePedido = (p: Pedido): FilaVenta => ({
   id: p.id,
   fecha: fechaCorta(p.fecha),
   cliente: p.cliente,
@@ -26,6 +28,9 @@ const filaDePedido = (p: Pedido): FilaVenta => ({
   cantidad: p.items.reduce((s, i) => s + i.cantidad, 0),
   total: p.total,
   estado: p.estado,
+  // Las compras viejas (antes de elegir método) no tienen este dato
+  metodoPago: p.metodoPago ?? "—",
+  detallePago: p.detallePago ?? "",
 });
 const claveMes = (d: Date) => d.getFullYear() * 12 + d.getMonth();
 export function useDatosVentas() {

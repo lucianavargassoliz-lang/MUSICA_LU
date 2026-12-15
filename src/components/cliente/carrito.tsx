@@ -8,6 +8,7 @@ import {
   useState,
 } from "react";
 import type { Producto } from "@/data/productos";
+import type { DatosPago } from "./ElegirPago";
 
 export type ItemCarrito = {
   id: string;
@@ -26,6 +27,8 @@ export type Pedido = {
   descuento?: number; 
   total: number;
   estado: "Comprado";
+  metodoPago?: "Tarjeta" | "QR";
+  detallePago?: string; // "Visa •••• 4242" o la referencia del QR
 };
 
 type ContextoCarrito = {
@@ -41,7 +44,7 @@ type ContextoCarrito = {
   cambiarCantidad: (id: string, delta: number) => void;
   quitar: (id: string) => void;
   vaciar: () => void;
-  comprar: (cliente: string, descuento?: number) => Pedido | null;
+  comprar: (cliente: string, descuento: number, pago: DatosPago) => Pedido | null;
   eliminarPedido: (id: string) => void;
   vaciarPedidos: () => void;
 };
@@ -124,7 +127,7 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
   const total = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
 
   // Finalizar la compra: guarda el pedido y vacía el carrito
-  const comprar = (cliente: string, descuento = 0): Pedido | null => {
+  const comprar = (cliente: string, descuento: number, pago: DatosPago): Pedido | null => {
     if (items.length === 0) return null;
     const ultimo = pedidos.reduce(
       (max, p) => Math.max(max, parseInt(p.id.slice(2), 10) || 0),
@@ -139,6 +142,8 @@ export function CarritoProvider({ children }: { children: React.ReactNode }) {
       descuento,
       total: Math.round(total * (1 - descuento / 100)),
       estado: "Comprado",
+      metodoPago: pago.metodo,
+      detallePago: pago.detalle,
     };
     setPedidos([nuevo, ...pedidos]);
     setItems([]);

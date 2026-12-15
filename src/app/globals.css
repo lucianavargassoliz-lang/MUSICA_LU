@@ -3063,3 +3063,120 @@ html:not([data-tema="claro"]) .logo-header img {
 .admin-acciones .boton {
   text-decoration: none;
 }
+
+/* ===== PARTE 7: elegir método de pago (tarjeta o QR) ===== */
+.pago {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.9rem;
+}
+
+.pago-total strong {
+  font-size: 1.25rem;
+}
+
+.pago-opciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.pago-opcion {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding: 1.1rem 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: 1rem;
+  background: var(--vidrio);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.pago-opcion span {
+  font-size: 2rem;
+}
+
+.pago-opcion small {
+  color: var(--texto-suave);
+}
+
+.pago-opcion:hover,
+.pago-opcion:focus-visible {
+  border-color: var(--rosa);
+  transform: translateY(-2px);
+}
+
+.pago-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  text-align: left;
+}
+
+.pago-fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.pago-qr-caja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.pago-qr {
+  width: 11rem;
+  height: 11rem;
+  border-radius: 0.6rem;
+}
+
+.pago-verificando {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  padding: 1.5rem 0;
+}
+
+.pago-spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid var(--borde);
+  border-top-color: var(--rosa);
+  border-radius: 50%;
+  animation: girar-pago 0.8s linear infinite;
+}
+
+@keyframes girar-pago {
+  to { transform: rotate(360deg); }
+}
+
+.metodo-pago {
+  white-space: nowrap;
+}
+
+.metodo-pago small {
+  display: block;
+  color: var(--texto-suave);
+}
+
+.ventas-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ventas-filtros button[aria-pressed="true"] {
+  border-color: var(--rosa);
+  background: rgba(232, 71, 154, 0.18);
+}
+
+.venta-detalle {
+  list-style: none;
+  font-size: 0.85rem;
+}

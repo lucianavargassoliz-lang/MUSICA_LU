@@ -458,6 +458,35 @@
       ]
     }
   ],
-  "pedidos": [],
-  "calificaciones": []
+  "pedidos": [
+    {
+      "id": "P-1001",
+      "fecha": "2026-12-15T00:24:17.817Z",
+      "cliente": "Cliente",
+      "items": [
+        {
+          "id": "guitarra-electrica",
+          "nombre": "Guitarra Eléctrica",
+          "precio": 1800,
+          "imagen": "/img/gui.png",
+          "cantidad": 1
+        }
+      ],
+      "subtotal": 1800,
+      "descuento": 0,
+      "total": 1800,
+      "estado": "Comprado",
+      "metodoPago": "QR",
+      "detallePago": "QR-TNUFE"
+    }
+  ],
+  "calificaciones": [
+    {
+      "id": "C-1797294267818",
+      "usuario": "cliente",
+      "nombre": "Cliente",
+      "estrellas": 4,
+      "fecha": "2026-12-15T00:24:27.818Z"
+    }
+  ]
 }
