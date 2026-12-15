@@ -460,6 +460,80 @@
   ],
   "pedidos": [
     {
+      "id": "P-1004",
+      "fecha": "2026-12-15T20:10:13.928Z",
+      "cliente": "Cliente",
+      "items": [
+        {
+          "id": "kz-zsn-pro",
+          "nombre": "Auricular In Ear KZ ZSN PRO",
+          "precio": 210,
+          "imagen": "/img/kz.png",
+          "cantidad": 1
+        },
+        {
+          "id": "kz-combo-edx-estuche",
+          "nombre": "Combo KZ EDX PRO Black + Estuche",
+          "precio": 155,
+          "imagen": "/img/prox.png",
+          "cantidad": 1
+        }
+      ],
+      "subtotal": 365,
+      "descuento": 0,
+      "total": 365,
+      "estado": "Comprado",
+      "metodoPago": "QR",
+      "detallePago": "QR-A0NFP"
+    },
+    {
+      "id": "P-1003",
+      "fecha": "2026-12-15T20:09:20.020Z",
+      "cliente": "Cliente",
+      "items": [
+        {
+          "id": "kz-edx-pro-cyan",
+          "nombre": "Auricular In Ear KZ EDX PRO Cyan",
+          "precio": 120,
+          "imagen": "/img/2.png",
+          "cantidad": 3
+        }
+      ],
+      "subtotal": 360,
+      "descuento": 0,
+      "total": 360,
+      "estado": "Comprado",
+      "metodoPago": "QR",
+      "detallePago": "QR-ZFKW4"
+    },
+    {
+      "id": "P-1002",
+      "fecha": "2026-12-15T20:06:37.936Z",
+      "cliente": "Cliente",
+      "items": [
+        {
+          "id": "kz-edx-pro-cristal",
+          "nombre": "Auricular In Ear KZ EDX PRO Cristal",
+          "precio": 120,
+          "imagen": "/img/cristal.png",
+          "cantidad": 2
+        },
+        {
+          "id": "kz-edx-pro-cyan",
+          "nombre": "Auricular In Ear KZ EDX PRO Cyan",
+          "precio": 120,
+          "imagen": "/img/2.png",
+          "cantidad": 1
+        }
+      ],
+      "subtotal": 360,
+      "descuento": 0,
+      "total": 360,
+      "estado": "Comprado",
+      "metodoPago": "QR",
+      "detallePago": "QR-F7M30"
+    },
+    {
       "id": "P-1001",
       "fecha": "2026-12-15T00:24:17.817Z",
       "cliente": "Cliente",
@@ -481,6 +555,27 @@
     }
   ],
   "calificaciones": [
+    {
+      "id": "C-1797365463099",
+      "usuario": "cliente",
+      "nombre": "Arnal Horacio Vargas",
+      "estrellas": 5,
+      "fecha": "2026-12-15T20:11:03.099Z"
+    },
+    {
+      "id": "C-1797365378584",
+      "usuario": "cliente",
+      "nombre": "Critopher Ramos",
+      "estrellas": 4,
+      "fecha": "2026-12-15T20:09:38.584Z"
+    },
+    {
+      "id": "C-1797365209778",
+      "usuario": "cliente",
+      "nombre": "Jhosep Otondo",
+      "estrellas": 5,
+      "fecha": "2026-12-15T20:06:49.778Z"
+    },
     {
       "id": "C-1797303536715",
       "usuario": "cliente",

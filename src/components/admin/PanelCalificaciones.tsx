@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { Calificacion } from "@/components/cliente/CalificarSalida";
 
 // Calificaciones que dejan los clientes al salir (guardadas en db.json):
-// nombre de la persona, estrellas y fecha, con el promedio arriba.
+// nombre de la persona y estrellas, con el promedio arriba.
 export default function PanelCalificaciones() {
   const [lista, setLista] = useState<Calificacion[] | null>(null);
   const [error, setError] = useState(false);
@@ -41,7 +41,6 @@ export default function PanelCalificaciones() {
               <tr>
                 <th>NOMBRE</th>
                 <th>CALIFICACIÓN</th>
-                <th>FECHA</th>
               </tr>
             </thead>
             <tbody>
@@ -54,12 +53,6 @@ export default function PanelCalificaciones() {
                       <i>{"★".repeat(5 - c.estrellas)}</i>
                     </span>{" "}
                     {c.estrellas}/5
-                  </td>
-                  <td>
-                    {new Date(c.fecha).toLocaleString("es", {
-                      dateStyle: "short",
-                      timeStyle: "short",
-                    })}
                   </td>
                 </tr>
               ))}
